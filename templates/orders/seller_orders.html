@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Customer Orders</h2>
+        <p class="text-muted">
+            Manage fulfilment for products purchased from your shop.
+        </p>
+    </div>
+
+    {% if items %}
+    <div class="row g-4">
+
+        {% for item in items %}
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1">
+                                {{ item.product_name }}
+                            </h5>
+                            <span class="text-muted small">
+                                Order #{{ item.order.id }}
+                            </span>
+                        </div>
+
+                        <div class="text-md-end">
+                            <div class="fw-bold text-success">
+                                KSh {{ item.subtotal|floatformat:2 }}
+                            </div>
+                            <small class="text-muted">
+                                {{ item.order.created_at|date:"d M Y, H:i" }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Customer</small>
+                            <strong>{{ item.order.full_name }}</strong>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Phone</small>
+                            <strong>{{ item.order.phone }}</strong>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Quantity</small>
+                            <strong>{{ item.quantity }}</strong>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted d-block">Payment</small>
+                            {% if item.order.payment_status == 'paid' %}
+                            <span class="badge bg-success">Paid</span>
+                            {% else %}
+                            <span class="badge bg-warning text-dark">
+                                {{ item.order.get_payment_status_display }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Delivery location</small>
+                        <strong>{{ item.order.delivery_location }}</strong>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <small class="text-muted d-block">Fulfilment status</small>
+                            {% if item.fulfillment_status == 'delivered' %}
+                            <span class="badge bg-success">
+                                {{ item.get_fulfillment_status_display }}
+                            </span>
+                            {% elif item.fulfillment_status == 'shipped' %}
+                            <span class="badge bg-primary">
+                                {{ item.get_fulfillment_status_display }}
+                            </span>
+                            {% elif item.fulfillment_status == 'processing' %}
+                            <span class="badge bg-info text-dark">
+                                {{ item.get_fulfillment_status_display }}
+                            </span>
+                            {% else %}
+                            <span class="badge bg-secondary">
+                                {{ item.get_fulfillment_status_display }}
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        {% if item.order.payment_status == 'paid' and item.fulfillment_status != 'delivered' %}
+                        <form method="POST" action="{% url 'update_fulfillment_status' item.id %}"
+                            class="d-flex flex-wrap gap-2">
+                            {% csrf_token %}
+
+                            <select name="fulfillment_status" class="form-select form-select-sm" required>
+                                <option value="">Update status</option>
+                                {% if item.fulfillment_status == 'pending' %}
+                                <option value="processing">Processing</option>
+                                {% endif %}
+                                {% if item.fulfillment_status == 'pending' or item.fulfillment_status == 'processing' %}
+                                <option value="shipped">Shipped</option>
+                                {% endif %}
+                                <option value="delivered">Delivered</option>
+                            </select>
+
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Update
+                            </button>
+                        </form>
+                        {% elif item.order.payment_status != 'paid' %}
+                        <small class="text-muted">
+                            Awaiting confirmed payment before fulfilment.
+                        </small>
+                        {% else %}
+                        <span class="text-success small fw-semibold">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            Completed
+                        </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+        <h4 class="fw-bold mt-3">No customer orders yet</h4>
+        <p class="text-muted">
+            Orders containing your products will appear here.
+        </p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

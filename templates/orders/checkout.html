@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+                <h3 class="fw-bold mb-4">Delivery Information</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="full_name" class="form-control" required
+                            value="{{ request.user.get_full_name }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">M-Pesa Phone Number</label>
+                        <input type="tel" name="phone" class="form-control" required
+                            placeholder="07XXXXXXXX or 2547XXXXXXXX">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Delivery Location</label>
+                        <input type="text" name="delivery_location" class="form-control" required
+                            placeholder="County, town, estate or village">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Additional Notes (Optional)</label>
+                        <textarea name="notes" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h4 class="fw-bold">Order Summary</h4>
+
+                {% for item in items %}
+                <div class="d-flex justify-content-between my-2">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>KSh {{ item.subtotal|floatformat:2 }}</span>
+                </div>
+                {% endfor %}
+
+                <hr>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total</span>
+                    <span>KSh {{ total|floatformat:2 }}</span>
+                </div>
+
+                <p class="small text-muted mt-3 mb-0">
+                    Payment will be integrated with M-Pesa Daraja at the next stage.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

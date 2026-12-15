@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Login |MkulimaDirect{% endblock %}
+
+{% block content %}
+
+<div class="form-card" style="max-width:480px;">
+    <div class="text-center mb-4">
+        <i class="bi bi-person-circle fs-1" style="color:#245C35;"></i>
+        <h2 class="mt-2">Welcome Back</h2>
+        <p class="text-muted">Login to yourMkulimaDirect account</p>
+    </div>
+
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        Your username or password is incorrect. Please try again.
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Username</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-farm w-100 py-2">
+            Login
+        </button>
+    </form>
+
+    <p class="text-center mt-4">
+        Don't have an account?
+        <a href="{% url 'register' %}">Register here</a>
+    </p>
+</div>
+
+{% endblock %}

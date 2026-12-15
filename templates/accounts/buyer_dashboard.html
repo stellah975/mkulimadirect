@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyer Dashboard | MkulimaDirect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Welcome section -->
+    <div class="p-4 p-md-5 rounded-4 mb-4 text-white" style="background: linear-gradient(120deg, #245C35, #78A641);">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-light text-success mb-3">
+                    Buyer Account
+                </span>
+                <h2 class="fw-bold">
+                    Welcome, {{ user.first_name|default:user.username }}!
+                </h2>
+                <p class="mb-0">
+                    Find quality farm produce and agricultural products
+                    directly from sellers.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <i class="bi bi-basket2-fill" style="font-size: 5rem; opacity: .85;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard links -->
+    <h4 class="fw-bold mb-3">Your Dashboard</h4>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3">
+                        <i class="bi bi-shop fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">Explore Marketplace</h5>
+                    <p class="text-muted">
+                        Browse fresh farm produce, seeds, fertilisers
+                        and other agricultural inputs.
+                    </p>
+                    <a href="{% url 'product_list' %}" class="btn btn-success w-100">
+                        Browse Products
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3">
+                        <i class="bi bi-bag-check fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">My Orders</h5>
+                    <p class="text-muted">
+                        View your purchases, payment status and
+                        delivery progress.
+                    </p>
+                    <a href="{% url 'order_history' %}" class="btn btn-success w-100">
+                        View My Orders
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="text-success mb-3">
+                        <i class="bi bi-cart3 fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">Shopping Cart</h5>
+                    <p class="text-muted">
+                        Review selected products and continue
+                        to checkout when ready.
+                    </p>
+                    <a href="{% url 'cart' %}" class="btn btn-success w-100">
+                        Open Cart
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Information section -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-info-circle-fill text-success fs-3 me-3"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Shopping with MkulimaDirect</h6>
+                    <p class="text-muted mb-0">
+                        Add products to your cart, complete checkout
+                        and pay securely through M-Pesa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

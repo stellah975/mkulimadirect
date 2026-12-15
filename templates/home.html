@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | MkulimaDirect{% endblock %}
+
+{% block main_class %}home-main{% endblock %}
+
+{% block content %}
+
+<style>
+    .home-page {
+        width: 100%;
+        overflow: hidden;
+        color: #245C35;
+    }
+
+    /* FULL-WIDTH HERO */
+    .hero-section {
+        width: 100%;
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        background-image: linear-gradient(rgba(20, 45, 24, .30), rgba(20, 45, 24, .45)),
+        url("{% static 'images/hero.jpg' %}");
+
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+
+        color: white;
+        padding: 80px 20px;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .hero-section .hero-content {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.2;
+        max-width: 950px;
+        margin: 0 auto;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+    }
+
+    .hero-buttons {
+        margin-top: 38px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 9px;
+        font-size: 17px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .3s ease;
+    }
+
+    .hero-btn-primary {
+        background: #78A641;
+        color: white;
+        border: 2px solid #78A641;
+    }
+
+    .hero-btn-primary:hover {
+        background: #245C35;
+        border-color: #245C35;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .hero-btn-secondary {
+        background: #F3E9D2;
+        color: #245C35;
+        border: 2px solid #F3E9D2;
+    }
+
+    .hero-btn-secondary:hover {
+        background: #D99B35;
+        border-color: #D99B35;
+        color: #245C35;
+        transform: translateY(-3px);
+    }
+
+    /* GENERAL SECTIONS */
+    .section-heading {
+        color: #245C35;
+        font-weight: 800;
+    }
+
+    /* CATEGORY CARDS */
+    .category-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        height: 100%;
+        background: white;
+        transition: .3s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, .14);
+    }
+
+    .category-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .category-card h5 {
+        color: #245C35;
+        font-weight: 700;
+    }
+
+    .category-link {
+        text-decoration: none;
+    }
+
+    /* WHY CHOOSE US */
+    .why-section {
+        background: #F3E9D2;
+        border-radius: 22px;
+    }
+
+    .why-icon {
+        font-size: 38px;
+        color: #78A641;
+    }
+
+    /* CALL TO ACTION */
+    .cta-section {
+        background: linear-gradient(120deg, #245C35, #397D43);
+        color: white;
+        border-radius: 22px;
+    }
+
+    .cta-button {
+        display: inline-block;
+        background: #D99B35;
+        color: #245C35;
+        font-weight: 700;
+        padding: 13px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .cta-button:hover {
+        background: #F3E9D2;
+        color: #245C35;
+        transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            min-height: 480px;
+            padding: 65px 18px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .hero-btn {
+            width: 100%;
+            max-width: 310px;
+        }
+
+        .category-card img {
+            height: 155px;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <h1>
+                From Farm to Market, Made Simple.
+            </h1>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'product_list' %}" class="hero-btn hero-btn-primary">
+                    <i class="bi bi-shop me-2"></i>
+                    Explore Marketplace
+                </a>
+
+                <a href="{% url 'register' %}" class="hero-btn hero-btn-secondary">
+                    <i class="bi bi-person-plus me-2"></i>
+                    Join Our Marketplace
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="container py-5 text-center">
+
+        <h2 class="section-heading">
+            Everything Agriculture, In One Place
+        </h2>
+
+        <p class="text-muted mx-auto mt-3" style="max-width:700px;">
+            Discover farm produce and agricultural inputs
+            from sellers in one convenient marketplace.
+        </p>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="container pb-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+            <div>
+                <h2 class="section-heading mb-1">
+                    Explore Categories
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Find products for your agricultural needs.
+                </p>
+            </div>
+
+            <a href="{% url 'product_list' %}" class="fw-bold" style="color:#78A641;">
+                View Marketplace
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=80"
+                            alt="Cereals">
+                        <div class="p-3">
+                            <h5>Cereals</h5>
+                            <p class="text-muted small mb-0">Maize, beans and grains.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                            alt="Vegetables">
+                        <div class="p-3">
+                            <h5>Vegetables</h5>
+                            <p class="text-muted small mb-0">Fresh farm vegetables.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80"
+                            alt="Fruits">
+                        <div class="p-3">
+                            <h5>Fruits</h5>
+                            <p class="text-muted small mb-0">Fresh and nutritious fruits.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWJlq6j4IPxtEALb2Fczg7JeLbGyDRMQd2G4ThSGcgkw&s=10"
+                            alt="Agricultural Seeds">
+                        <div class="p-3">
+                            <h5>Seeds</h5>
+                            <p class="text-muted small mb-0">Quality seeds for planting.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVsCpWnB0Skex_8wZQH9oHbBlL4ICV_g1u39qYu9D77Q&s=10"
+                            alt="Agricultural Fertilisers">
+                        <div class="p-3">
+                            <h5>Fertilisers</h5>
+                            <p class="text-muted small mb-0">Support healthy crop growth.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-6 col-lg-4">
+                <a href="{% url 'product_list' %}" class="category-link">
+                    <div class="category-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFNb2ujlNPXOMa8mgFoipD3k-wKvgJEGlEtK-NV7wPRw&s=10"
+                            alt="Farm Tools">
+                        <div class="p-3">
+                            <h5>Farm Tools</h5>
+                            <p class="text-muted small mb-0">Essential tools for farming.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="container py-5">
+
+        <div class="why-section p-4 p-md-5">
+
+            <div class="text-center mb-5">
+                <h2 class="section-heading">Why Choose MkulimaDirect?</h2>
+                <p class="text-muted">Bringing buyers and agricultural sellers together.</p>
+            </div>
+
+            <div class="row g-4 text-center">
+
+                <div class="col-md-4">
+                    <i class="bi bi-shop why-icon"></i>
+                    <h5 class="fw-bold mt-3">Easy Marketplace</h5>
+                    <p class="text-muted">Discover agricultural products in one place.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <i class="bi bi-people why-icon"></i>
+                    <h5 class="fw-bold mt-3">Connect With Sellers</h5>
+                    <p class="text-muted">Find products offered by registered sellers.</p>
+                </div>
+
+                <div class="col-md-4">
+                    <i class="bi bi-phone why-icon"></i>
+                    <h5 class="fw-bold mt-3">Convenient Shopping</h5>
+                    <p class="text-muted">Place orders through a simple shopping experience.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="container py-4 pb-5">
+
+        <div class="cta-section text-center p-4 p-md-5">
+
+            <i class="bi bi-tree-fill fs-1" style="color:#D99B35;"></i>
+
+            <h2 class="fw-bold mt-3">
+                Grow Your Agricultural Business With Us
+            </h2>
+
+            <p class="mt-3 mx-auto" style="max-width:650px;">
+                Are you a farmer or agricultural seller?
+                Join our marketplace and connect with buyers.
+            </p>
+
+            <a href="{% url 'register' %}" class="cta-button mt-3">
+                Become a Seller
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

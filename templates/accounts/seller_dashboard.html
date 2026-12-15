@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Dashboard | MkulimaDirect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Welcome Section -->
+    <div class="p-4 p-md-5 rounded-4 mb-4" style="background:linear-gradient(120deg,#245C35,#397D43); color:white;">
+
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-light text-success mb-3">
+                    <i class="bi bi-patch-check-fill"></i> Verified Seller
+                </span>
+
+                <h2 class="fw-bold">
+                    Welcome, {{ user.first_name|default:user.username }}!
+                </h2>
+
+                <p class="mb-0">
+                    Manage your agricultural products, track customer orders
+                    and grow your business with MkulimaDirect.
+                </p>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                <i class="bi bi-shop-window" style="font-size:85px; color:#D99B35;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Notice -->
+    <div class="alert alert-success border-0 rounded-3">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <strong>Your seller account is approved!</strong>
+        You can now list products and manage your customer orders.
+    </div>
+
+    <!-- Dashboard Actions -->
+    <h4 class="fw-bold mb-3" style="color:#245C35;">
+        Manage Your Business
+    </h4>
+
+    <div class="row g-4">
+
+        <!-- Add Product -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-plus-circle-fill fs-1" style="color:#78A641;"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Add New Product</h5>
+                    <p class="text-muted">
+                        List farm produce or agricultural inputs for buyers.
+                    </p>
+
+                    <a href="{% url 'add_product' %}" class="btn btn-farm w-100">
+                        <i class="bi bi-plus-lg me-1"></i> Add Product
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Products -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-box-seam-fill fs-1" style="color:#D99B35;"></i>
+                    </div>
+
+                    <h5 class="fw-bold">My Products</h5>
+                    <p class="text-muted">
+                        View, update and manage your listed products.
+                    </p>
+
+                    <a href="{% url 'my_products' %}" class="btn btn-outline-success w-100">
+                        <i class="bi bi-box-seam me-1"></i> Manage Products
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-cart-check-fill fs-1" style="color:#245C35;"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Customer Orders</h5>
+                    <p class="text-muted">
+                        View customer purchases and update order fulfilment.
+                    </p>
+
+                    <a href="{% url 'seller_orders' %}" class="btn btn-outline-success w-100">
+                        <i class="bi bi-arrow-right-circle me-1"></i> View Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Seller Tips -->
+    <div class="card border-0 shadow-sm rounded-4 mt-5">
+        <div class="card-body p-4">
+            <h5 class="fw-bold" style="color:#245C35;">
+                <i class="bi bi-lightbulb-fill me-2" style="color:#D99B35;"></i>
+                Tips for Successful Selling
+            </h5>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-4">
+                    <i class="bi bi-camera-fill text-success me-2"></i>
+                    Upload clear product photos.
+                </div>
+
+                <div class="col-md-4">
+                    <i class="bi bi-tag-fill text-success me-2"></i>
+                    Set competitive prices.
+                </div>
+
+                <div class="col-md-4">
+                    <i class="bi bi-chat-dots-fill text-success me-2"></i>
+                    Keep your product information updated.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

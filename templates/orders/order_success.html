@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+
+                    {% if order.payment_status == 'paid' %}
+                    <div class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="fw-bold text-success">Payment Successful!</h2>
+                    <p class="text-muted">
+                        Your payment has been confirmed. Thank you for shopping with MkuliMaDirect.
+                    </p>
+                    {% elif order.payment_status == 'pending' %}
+                    <div class="mb-3">
+                        <i class="bi bi-hourglass-split text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="fw-bold">Payment Pending</h2>
+                    <p class="text-muted">
+                        We are still waiting for confirmation from M-Pesa.
+                    </p>
+                    {% else %}
+                    <div class="mb-3">
+                        <i class="bi bi-info-circle-fill text-secondary" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="fw-bold">Order Received</h2>
+                    <p class="text-muted">
+                        Your order has been recorded. Please check its payment status below.
+                    </p>
+                    {% endif %}
+
+                    <hr class="my-4">
+
+                    <div class="text-start">
+                        <h5 class="fw-bold mb-3">Order Information</h5>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Order number</span>
+                            <strong>#{{ order.id }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Order date</span>
+                            <strong>{{ order.created_at|date:"d M Y, H:i" }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Order status</span>
+                            <strong>{{ order.get_status_display }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Payment status</span>
+                            <strong>{{ order.get_payment_status_display }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Payment method</span>
+                            <strong>M-Pesa</strong>
+                        </div>
+
+                        {% if order.mpesa_receipt_number %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">M-Pesa receipt</span>
+                            <strong class="text-success">{{ order.mpesa_receipt_number }}</strong>
+                        </div>
+                        {% endif %}
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Delivery location</span>
+                            <strong>{{ order.delivery_location }}</strong>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold mb-3">Items Ordered</h5>
+
+                        {% for item in order.items.all %}
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <strong>{{ item.product_name }}</strong>
+                                <div class="small text-muted">
+                                    Quantity: {{ item.quantity }}
+                                </div>
+                            </div>
+                            <strong>KSh {{ item.subtotal|floatformat:2 }}</strong>
+                        </div>
+                        {% endfor %}
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between fs-5">
+                            <strong>Total Amount</strong>
+                            <strong class="text-success">
+                                KSh {{ order.total_amount|floatformat:2 }}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column flex-md-row gap-2 mt-4">
+                        <a href="/marketplace/" class="btn btn-success flex-fill py-2">
+                            <i class="bi bi-shop me-2"></i>Continue Shopping
+                        </a>
+
+                        <a href="/" class="btn btn-outline-secondary flex-fill py-2">
+                            <i class="bi bi-house me-2"></i>Back Home
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
